@@ -1,0 +1,29 @@
+2026-05-25 01:09:51,271 | INFO     | utils.helpers | Log file: logs\run_20260525_010951.log
+2026-05-25 01:09:51,281 | INFO     | __main__ | ============================================================
+2026-05-25 01:09:51,281 | INFO     | __main__ | BERT News Classifier — Training
+2026-05-25 01:09:51,281 | INFO     | __main__ | ============================================================
+2026-05-25 01:09:51,281 | INFO     | __main__ | Config: {'source': 'huggingface', 'csv_path': 'dataset/test.csv', 'sample_size': None, 'epochs': 3, 'batch_size': 16, 'lr': 2e-05, 'max_length': 128, 'patience': 3, 'output_dir': 'model/saved_model', 'seed': 42}
+2026-05-25 01:09:51,281 | INFO     | __main__ | Loading BertTokenizer (bert-base-uncased)…
+2026-05-25 01:09:51,901 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/bert-base-uncased/resolve/main/tokenizer_config.json "HTTP/1.1 200 OK"
+2026-05-25 01:09:51,903 | WARNING  | huggingface_hub.utils._http | Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-05-25 01:09:52,217 | INFO     | httpx | HTTP Request: GET https://huggingface.co/bert-base-uncased/resolve/main/tokenizer_config.json "HTTP/1.1 200 OK"
+2026-05-25 01:09:52,548 | INFO     | httpx | HTTP Request: GET https://huggingface.co/api/models/bert-base-uncased/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 307 Temporary Redirect"
+2026-05-25 01:09:52,839 | INFO     | httpx | HTTP Request: GET https://huggingface.co/api/models/google-bert/bert-base-uncased/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-05-25 01:09:53,129 | INFO     | httpx | HTTP Request: GET https://huggingface.co/api/models/bert-base-uncased/tree/main?recursive=true&expand=false "HTTP/1.1 307 Temporary Redirect"
+2026-05-25 01:09:53,419 | INFO     | httpx | HTTP Request: GET https://huggingface.co/api/models/google-bert/bert-base-uncased/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-05-25 01:09:53,755 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/bert-base-uncased/resolve/main/vocab.txt "HTTP/1.1 200 OK"
+2026-05-25 01:09:54,188 | INFO     | httpx | HTTP Request: GET https://huggingface.co/bert-base-uncased/resolve/main/vocab.txt "HTTP/1.1 200 OK"
+2026-05-25 01:09:55,369 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/bert-base-uncased/resolve/main/tokenizer.json "HTTP/1.1 200 OK"
+2026-05-25 01:09:55,665 | INFO     | httpx | HTTP Request: GET https://huggingface.co/bert-base-uncased/resolve/main/tokenizer.json "HTTP/1.1 200 OK"
+2026-05-25 01:09:57,236 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/bert-base-uncased/resolve/main/added_tokens.json "HTTP/1.1 404 Not Found"
+2026-05-25 01:09:57,537 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/bert-base-uncased/resolve/main/special_tokens_map.json "HTTP/1.1 404 Not Found"
+2026-05-25 01:09:57,823 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/bert-base-uncased/resolve/main/chat_template.jinja "HTTP/1.1 404 Not Found"
+2026-05-25 01:09:57,988 | INFO     | __main__ | Preparing data (source=huggingface)…
+2026-05-25 01:09:57,988 | INFO     | utils.preprocessing | Loading AG News dataset from Hugging Face (split=train)…
+2026-05-25 01:09:58,278 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/datasets/ag_news/resolve/main/README.md "HTTP/1.1 307 Temporary Redirect"
+2026-05-25 01:09:58,702 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/datasets/fancyzhx/ag_news/resolve/main/README.md "HTTP/1.1 307 Temporary Redirect"
+2026-05-25 01:09:58,890 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/api/resolve-cache/datasets/fancyzhx/ag_news/eb185aade064a813bc0b7f42de02595523103ca4/README.md "HTTP/1.1 200 OK"
+2026-05-25 01:09:58,984 | INFO     | httpx | HTTP Request: GET https://huggingface.co/api/resolve-cache/datasets/fancyzhx/ag_news/eb185aade064a813bc0b7f42de02595523103ca4/README.md "HTTP/1.1 200 OK"
+2026-05-25 01:09:59,278 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/datasets/ag_news/resolve/eb185aade064a813bc0b7f42de02595523103ca4/ag_news.py "HTTP/1.1 307 Temporary Redirect"
+2026-05-25 01:09:59,572 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/datasets/fancyzhx/ag_news/resolve/eb185aade064a813bc0b7f42de02595523103ca4/ag_news.py "HTTP/1.1 404 Not Found"
+2026-05-25 01:10:00,383 | INFO     | httpx | HTTP Request: HEAD https://s3.amazonaws.com/datasets.huggingface.co/datasets/datasets/ag_news/ag_news.py "HTTP/1.1 200 OK"

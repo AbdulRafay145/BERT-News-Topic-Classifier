@@ -1,0 +1,20 @@
+2026-05-25 01:12:59,343 | INFO     | utils.helpers | Log file: logs\run_20260525_011259.log
+2026-05-25 01:12:59,352 | INFO     | __main__ | ============================================================
+2026-05-25 01:12:59,352 | INFO     | __main__ | BERT News Classifier — Training
+2026-05-25 01:12:59,352 | INFO     | __main__ | ============================================================
+2026-05-25 01:12:59,352 | INFO     | __main__ | Config: {'source': 'huggingface', 'csv_path': 'dataset/test.csv', 'sample_size': None, 'epochs': 3, 'batch_size': 16, 'lr': 2e-05, 'max_length': 128, 'patience': 3, 'output_dir': 'model/saved_model', 'seed': 42}
+2026-05-25 01:12:59,353 | INFO     | __main__ | Loading BertTokenizer (bert-base-uncased)…
+2026-05-25 01:12:59,989 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/bert-base-uncased/resolve/main/tokenizer_config.json "HTTP/1.1 200 OK"
+2026-05-25 01:12:59,989 | WARNING  | huggingface_hub.utils._http | Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-05-25 01:13:00,281 | INFO     | httpx | HTTP Request: GET https://huggingface.co/api/models/bert-base-uncased/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 307 Temporary Redirect"
+2026-05-25 01:13:00,638 | INFO     | httpx | HTTP Request: GET https://huggingface.co/api/models/google-bert/bert-base-uncased/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-05-25 01:13:00,930 | INFO     | httpx | HTTP Request: GET https://huggingface.co/api/models/bert-base-uncased/tree/main?recursive=true&expand=false "HTTP/1.1 307 Temporary Redirect"
+2026-05-25 01:13:01,213 | INFO     | httpx | HTTP Request: GET https://huggingface.co/api/models/google-bert/bert-base-uncased/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-05-25 01:13:01,317 | INFO     | __main__ | Preparing data (source=huggingface)…
+2026-05-25 01:13:01,318 | INFO     | utils.preprocessing | Loading AG News dataset from Hugging Face (split=train)…
+2026-05-25 01:13:01,668 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/datasets/ag_news/resolve/main/README.md "HTTP/1.1 307 Temporary Redirect"
+2026-05-25 01:13:02,024 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/datasets/fancyzhx/ag_news/resolve/main/README.md "HTTP/1.1 307 Temporary Redirect"
+2026-05-25 01:13:02,101 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/api/resolve-cache/datasets/fancyzhx/ag_news/eb185aade064a813bc0b7f42de02595523103ca4/README.md "HTTP/1.1 200 OK"
+2026-05-25 01:13:02,401 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/datasets/ag_news/resolve/eb185aade064a813bc0b7f42de02595523103ca4/ag_news.py "HTTP/1.1 307 Temporary Redirect"
+2026-05-25 01:13:02,694 | INFO     | httpx | HTTP Request: HEAD https://huggingface.co/datasets/fancyzhx/ag_news/resolve/eb185aade064a813bc0b7f42de02595523103ca4/ag_news.py "HTTP/1.1 404 Not Found"
+2026-05-25 01:13:03,485 | INFO     | httpx | HTTP Request: HEAD https://s3.amazonaws.com/datasets.huggingface.co/datasets/datasets/ag_news/ag_news.py "HTTP/1.1 200 OK"

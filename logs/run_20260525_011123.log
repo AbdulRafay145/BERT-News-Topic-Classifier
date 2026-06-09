@@ -1,0 +1,21 @@
+2026-05-25 01:11:23,635 | INFO     | utils.helpers | Log file: logs\run_20260525_011123.log
+2026-05-25 01:11:23,641 | INFO     | __main__ | Starting Flask app…
+2026-05-25 01:11:23,641 | INFO     | __main__ | Model available: False
+2026-05-25 01:11:23,680 | INFO     | werkzeug | [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.133.49:5000
+2026-05-25 01:11:23,680 | INFO     | werkzeug | [33mPress CTRL+C to quit[0m
+2026-05-25 01:11:36,774 | INFO     | werkzeug | 192.168.133.49 - - [25/May/2026 01:11:36] "GET / HTTP/1.1" 200 -
+2026-05-25 01:11:37,383 | INFO     | werkzeug | 192.168.133.49 - - [25/May/2026 01:11:37] "GET /static/js/script.js HTTP/1.1" 200 -
+2026-05-25 01:11:37,394 | INFO     | werkzeug | 192.168.133.49 - - [25/May/2026 01:11:37] "GET /static/css/style.css HTTP/1.1" 200 -
+2026-05-25 01:11:38,346 | INFO     | werkzeug | 192.168.133.49 - - [25/May/2026 01:11:38] "GET /health HTTP/1.1" 200 -
+2026-05-25 01:11:38,348 | INFO     | werkzeug | 192.168.133.49 - - [25/May/2026 01:11:38] "GET /examples HTTP/1.1" 200 -
+2026-05-25 01:11:38,351 | INFO     | werkzeug | 192.168.133.49 - - [25/May/2026 01:11:38] "GET /history?limit=20 HTTP/1.1" 200 -
+2026-05-25 01:11:38,771 | INFO     | werkzeug | 192.168.133.49 - - [25/May/2026 01:11:38] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-05-25 01:11:51,585 | INFO     | werkzeug | 192.168.133.49 - - [25/May/2026 01:11:51] "[35m[1mPOST /predict HTTP/1.1[0m" 503 -
+2026-05-25 01:11:53,240 | INFO     | werkzeug | 192.168.133.49 - - [25/May/2026 01:11:53] "[35m[1mPOST /predict HTTP/1.1[0m" 503 -
+2026-05-25 01:11:54,184 | INFO     | werkzeug | 192.168.133.49 - - [25/May/2026 01:11:54] "[35m[1mPOST /predict HTTP/1.1[0m" 503 -
+2026-05-25 01:11:55,226 | INFO     | werkzeug | 192.168.133.49 - - [25/May/2026 01:11:55] "[35m[1mPOST /predict HTTP/1.1[0m" 503 -
+2026-05-25 01:11:56,607 | INFO     | werkzeug | 192.168.133.49 - - [25/May/2026 01:11:56] "[35m[1mPOST /predict HTTP/1.1[0m" 503 -
+2026-05-25 01:11:59,864 | INFO     | werkzeug | 192.168.133.49 - - [25/May/2026 01:11:59] "[35m[1mPOST /predict HTTP/1.1[0m" 503 -

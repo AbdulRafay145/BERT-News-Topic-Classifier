@@ -1,0 +1,22 @@
+2026-06-09 13:20:41,554 | INFO     | utils.helpers | Log file: logs\run_20260609_132041.log
+2026-06-09 13:20:41,568 | INFO     | __main__ | Starting Flask app…
+2026-06-09 13:20:41,568 | INFO     | __main__ | Model available: False
+2026-06-09 13:20:41,670 | INFO     | werkzeug | [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.203.49:5000
+2026-06-09 13:20:41,670 | INFO     | werkzeug | [33mPress CTRL+C to quit[0m
+2026-06-09 13:23:14,184 | INFO     | werkzeug | 127.0.0.1 - - [09/Jun/2026 13:23:14] "GET / HTTP/1.1" 200 -
+2026-06-09 13:23:14,419 | INFO     | werkzeug | 127.0.0.1 - - [09/Jun/2026 13:23:14] "GET /static/css/style.css HTTP/1.1" 200 -
+2026-06-09 13:23:14,464 | INFO     | werkzeug | 127.0.0.1 - - [09/Jun/2026 13:23:14] "GET /static/js/script.js HTTP/1.1" 200 -
+2026-06-09 13:23:53,393 | INFO     | werkzeug | 192.168.203.49 - - [09/Jun/2026 13:23:53] "GET / HTTP/1.1" 200 -
+2026-06-09 13:23:53,423 | INFO     | werkzeug | 192.168.203.49 - - [09/Jun/2026 13:23:53] "GET /static/css/style.css HTTP/1.1" 200 -
+2026-06-09 13:23:53,433 | INFO     | werkzeug | 192.168.203.49 - - [09/Jun/2026 13:23:53] "GET /static/js/script.js HTTP/1.1" 200 -
+2026-06-09 13:24:31,945 | INFO     | werkzeug | 192.168.203.49 - - [09/Jun/2026 13:24:31] "GET /health HTTP/1.1" 200 -
+2026-06-09 13:24:31,955 | INFO     | werkzeug | 192.168.203.49 - - [09/Jun/2026 13:24:31] "GET /examples HTTP/1.1" 200 -
+2026-06-09 13:24:31,962 | INFO     | werkzeug | 192.168.203.49 - - [09/Jun/2026 13:24:31] "GET /history?limit=20 HTTP/1.1" 200 -
+2026-06-09 13:24:32,076 | INFO     | werkzeug | 192.168.203.49 - - [09/Jun/2026 13:24:32] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-06-09 13:25:01,132 | INFO     | werkzeug | 192.168.203.49 - - [09/Jun/2026 13:25:01] "GET /examples HTTP/1.1" 200 -
+2026-06-09 13:25:19,889 | INFO     | werkzeug | 192.168.203.49 - - [09/Jun/2026 13:25:19] "GET /examples HTTP/1.1" 200 -
+2026-06-09 13:25:26,263 | INFO     | werkzeug | 192.168.203.49 - - [09/Jun/2026 13:25:26] "[35m[1mPOST /predict HTTP/1.1[0m" 503 -
+2026-06-09 13:25:33,565 | INFO     | werkzeug | 192.168.203.49 - - [09/Jun/2026 13:25:33] "[35m[1mPOST /predict HTTP/1.1[0m" 503 -

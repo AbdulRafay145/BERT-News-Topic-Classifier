@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BERT News Classifier — AI Dashboard</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <!-- Custom CSS -->
+  <link href="/static/css/style.css" rel="stylesheet" />
+</head>
+
+<body>
+
+<!-- ─── NAVBAR ─────────────────────────────────────────────────────────── -->
+<nav class="navbar navbar-expand-lg navbar-dark glass-nav sticky-top">
+  <div class="container-xl">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+      <div class="brand-icon">🧠</div>
+      <div>
+        <div class="brand-title">BERT Classifier</div>
+        <div class="brand-sub">AG News · NLP Dashboard</div>
+      </div>
+    </a>
+    <div class="d-flex align-items-center gap-3 ms-auto">
+      <span id="modelBadge" class="badge badge-status">
+        <span class="status-dot"></span> Checking model…
+      </span>
+      <button class="btn btn-outline-light btn-sm" onclick="loadExamples()">
+        <i class="bi bi-lightning-charge-fill me-1"></i>Examples
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ─── HERO ────────────────────────────────────────────────────────────── -->
+<section class="hero-section">
+  <div class="container-xl text-center">
+    <div class="hero-badge mb-3">
+      <i class="bi bi-cpu me-1"></i> Powered by BERT Transformers
+    </div>
+    <h1 class="hero-title">News Topic Classifier</h1>
+    <p class="hero-sub">
+      Fine-tuned <code>bert-base-uncased</code> on AG News · 4 categories ·
+      Real-time inference with confidence scores
+    </p>
+    <!-- Category pills -->
+    <div class="d-flex justify-content-center flex-wrap gap-2 mt-3">
+      <span class="cat-pill cat-world">🌍 World</span>
+      <span class="cat-pill cat-sports">⚽ Sports</span>
+      <span class="cat-pill cat-biz">💼 Business</span>
+      <span class="cat-pill cat-sci">🔬 Sci/Tech</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─── MAIN CONTENT ─────────────────────────────────────────────────────── -->
+<main class="container-xl py-4">
+  <div class="row g-4">
+
+    <!-- ── Left column: Input + Result ──────────────────────────────────── -->
+    <div class="col-lg-7">
+
+      <!-- Input card -->
+      <div class="card glass-card mb-4">
+        <div class="card-body p-4">
+          <h5 class="card-section-title mb-3">
+            <i class="bi bi-newspaper me-2 text-primary"></i>Enter News Headline
+          </h5>
+          <div class="input-wrapper mb-3">
+            <textarea
+              id="newsInput"
+              class="form-control custom-textarea"
+              rows="4"
+              maxlength="2048"
+              placeholder="Paste a news headline or article snippet…
+e.g. 'NASA discovers liquid water beneath the surface of Mars'"
+            ></textarea>
+            <div class="char-counter" id="charCounter">0 / 2048</div>
+          </div>
+
+          <!-- Example chips -->
+          <div id="exampleChips" class="example-chips mb-3"></div>
+
+          <!-- Action buttons -->
+          <div class="d-flex gap-3 flex-wrap">
+            <button id="predictBtn" class="btn btn-predict flex-grow-1" onclick="predict()">
+              <i class="bi bi-magic me-2"></i>Classify News
+            </button>
+            <button class="btn btn-outline-secondary" onclick="clearInput()">
+              <i class="bi bi-x-circle me-1"></i>Clear
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Result card (hidden until prediction) -->
+      <div id="resultCard" class="card glass-card result-card d-none">
+        <div class="card-body p-4">
+          <h5 class="card-section-title mb-4">
+            <i class="bi bi-check-circle-fill text-success me-2"></i>Classification Result
+          </h5>
+
+          <!-- Primary result -->
+          <div id="primaryResult" class="primary-result mb-4">
+            <div class="result-label-row">
+              <div>
+                <div id="resultEmoji"   class="result-emoji">🔬</div>
+                <div id="resultCategory" class="result-category">Sci/Tech</div>
+              </div>
+              <div class="text-end">
+                <div class="confidence-label">Confidence</div>
+                <div id="confidenceValue" class="confidence-value">96.4%</div>
+              </div>
+            </div>
+            <!-- Confidence gauge -->
+            <div class="mt-3">
+              <div class="progress confidence-bar">
+                <div id="confidenceBar"
+                     class="progress-bar progress-bar-striped progress-bar-animated"
+                     role="progressbar" style="width: 0%">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Probability bars for all 4 classes -->
+          <h6 class="section-sub-title mb-3">All Category Probabilities</h6>
+          <div id="probBars" class="prob-bars"></div>
+
+          <!-- Meta info -->
+          <div class="result-meta mt-3">
+            <span><i class="bi bi-clock me-1"></i><span id="inferenceTime">—</span> ms</span>
+            <span><i class="bi bi-cpu me-1"></i>BERT base uncased</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Loading skeleton -->
+      <div id="loadingSkeleton" class="d-none">
+        <div class="card glass-card">
+          <div class="card-body p-4">
+            <div class="skeleton skeleton-title mb-3"></div>
+            <div class="skeleton skeleton-line mb-2"></div>
+            <div class="skeleton skeleton-line mb-2" style="width:80%"></div>
+            <div class="skeleton skeleton-line" style="width:60%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Error alert -->
+      <div id="errorAlert" class="alert alert-danger d-none mt-3" role="alert">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+        <span id="errorMsg">Error</span>
+      </div>
+    </div>
+
+    <!-- ── Right column: History + Info ──────────────────────────────────── -->
+    <div class="col-lg-5">
+
+      <!-- Model info card -->
+      <div class="card glass-card mb-4">
+        <div class="card-body p-4">
+          <h5 class="card-section-title mb-3">
+            <i class="bi bi-info-circle me-2 text-info"></i>Model Overview
+          </h5>
+          <div class="model-stats">
+            <div class="stat-item">
+              <div class="stat-icon">🤗</div>
+              <div>
+                <div class="stat-label">Architecture</div>
+                <div class="stat-value">bert-base-uncased</div>
+              </div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-icon">📊</div>
+              <div>
+                <div class="stat-label">Dataset</div>
+                <div class="stat-value">AG News (120k train)</div>
+              </div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-icon">🎯</div>
+              <div>
+                <div class="stat-label">Task</div>
+                <div class="stat-value">4-class Classification</div>
+              </div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-icon">⚡</div>
+              <div>
+                <div class="stat-label">Parameters</div>
+                <div class="stat-value">110M (BERT base)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prediction history -->
+      <div class="card glass-card">
+        <div class="card-body p-4">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="card-section-title mb-0">
+              <i class="bi bi-clock-history me-2 text-warning"></i>
+              Prediction History
+              <span id="historyCount" class="badge bg-secondary ms-2">0</span>
+            </h5>
+            <div class="d-flex gap-2">
+              <button class="btn btn-sm btn-outline-light" onclick="exportHistory()">
+                <i class="bi bi-download"></i>
+              </button>
+              <button class="btn btn-sm btn-outline-danger" onclick="clearHistory()">
+                <i class="bi bi-trash"></i>
+              </button>
+            </div>
+          </div>
+          <div id="historyList" class="history-list">
+            <div class="history-empty">
+              <i class="bi bi-inbox display-6 opacity-50"></i>
+              <p class="mt-2 text-muted">No predictions yet. Try classifying a headline!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Architecture section ─────────────────────────────────────────────── -->
+  <div class="row mt-5">
+    <div class="col-12">
+      <div class="card glass-card">
+        <div class="card-body p-4">
+          <h5 class="card-section-title mb-4 text-center">
+            <i class="bi bi-diagram-3 me-2 text-primary"></i>BERT Classification Pipeline
+          </h5>
+          <div class="pipeline-diagram">
+            <div class="pipeline-step">
+              <div class="step-icon">📰</div>
+              <div class="step-label">Raw Text</div>
+            </div>
+            <div class="pipeline-arrow"><i class="bi bi-arrow-right"></i></div>
+            <div class="pipeline-step">
+              <div class="step-icon">🔤</div>
+              <div class="step-label">Tokenizer</div>
+            </div>
+            <div class="pipeline-arrow"><i class="bi bi-arrow-right"></i></div>
+            <div class="pipeline-step">
+              <div class="step-icon">🔢</div>
+              <div class="step-label">Input IDs</div>
+            </div>
+            <div class="pipeline-arrow"><i class="bi bi-arrow-right"></i></div>
+            <div class="pipeline-step highlight-step">
+              <div class="step-icon">🧠</div>
+              <div class="step-label">BERT Encoder<br><small>12 layers · 768-dim</small></div>
+            </div>
+            <div class="pipeline-arrow"><i class="bi bi-arrow-right"></i></div>
+            <div class="pipeline-step">
+              <div class="step-icon">🎯</div>
+              <div class="step-label">[CLS] Token</div>
+            </div>
+            <div class="pipeline-arrow"><i class="bi bi-arrow-right"></i></div>
+            <div class="pipeline-step">
+              <div class="step-icon">📊</div>
+              <div class="step-label">Classifier Head</div>
+            </div>
+            <div class="pipeline-arrow"><i class="bi bi-arrow-right"></i></div>
+            <div class="pipeline-step result-step">
+              <div class="step-icon">✅</div>
+              <div class="step-label">Category<br><small>+ Confidence</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ─── FOOTER ───────────────────────────────────────────────────────────── -->
+<footer class="footer mt-5 py-4">
+  <div class="container-xl text-center">
+    <p class="mb-1 text-muted">
+      BERT News Classifier · Fine-tuned on AG News Dataset
+    </p>
+    <p class="text-muted small">
+      Built with 🤗 Hugging Face Transformers · PyTorch · Flask · Bootstrap 5
+    </p>
+  </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Custom JS -->
+<script src="/static/js/script.js"></script>
+</body>
+</html>
